@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ankit Dubey – DevOps &amp; Cloud Engineer</title>
-<meta name="description" content="Portfolio of Ankit Dubey, DevOps and Cloud Engineer in Pune. AWS, Docker, Kubernetes, Terraform and Jenkins CI/CD projects.">
-<meta property="og:title" content="Ankit Dubey – DevOps &amp; Cloud Engineer">
-<meta property="og:description" content="AWS, Docker, Kubernetes, Terraform and Jenkins CI/CD projects.">
+<meta name="description" content="Portfolio of Ankit Dubey, Cloud and DevOps Engineer in Pune. AWS, EKS, Terraform, Jenkins and Kubernetes projects.">
+<meta property="og:title" content="Ankit Dubey – Cloud &amp; DevOps Engineer">
+<meta property="og:description" content="AWS, EKS, Terraform, Jenkins and Kubernetes projects.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%9A%80%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -131,6 +131,8 @@ h2::after{content:"";display:block;width:64px;height:5px;border-radius:5px;margi
 .svc .card{padding:24px}
 .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.25rem;font-weight:700;background:linear-gradient(135deg,var(--violet),var(--coral));color:#04201c;margin-bottom:14px}
 .svc h3{font-size:1.15rem;margin-bottom:8px}.svc p{margin:0;color:var(--muted)}
+.social{display:flex;flex-wrap:wrap;gap:20px;margin-top:24px}.social a{color:var(--muted);font-weight:500;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}.social a:hover{color:var(--violet);border-color:var(--violet)}
+.links a.on{background:var(--line);color:var(--ink)}
 .progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;background:linear-gradient(90deg,var(--violet),var(--coral),var(--amber));z-index:11}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-10px}
 .stat{padding:20px;text-align:center}
@@ -166,34 +168,41 @@ var html=htm.bind(React.createElement);
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 var RESUME='Ankit_Dubey_Resume.pdf';
-var ROLES=['DevOps Engineer','Cloud Engineer','CI/CD Builder','Kubernetes Tinkerer'];
+var ROLES=['Cloud & DevOps Engineer','Cloud Engineer','CI/CD Builder','Kubernetes Tinkerer'];
 var TOOLS=['AWS','Docker','Kubernetes','Terraform','Jenkins','SonarQube','Trivy','Datadog','Prometheus','Grafana','Linux','Python','React','Node.js','PostgreSQL','Git'];
 var SKILLS=[
-  ['Cloud',['AWS','EC2','EKS','EBS','S3','IAM','VPC','Load balancing','Auto Scaling','Azure','GCP']],
-  ['Containers',['Docker','Docker Compose','Docker Hub','Kubernetes','kubectl','eksctl','Helm','ArgoCD']],
-  ['CI/CD, IaC and security',['Jenkins','GitHub Actions','GitLab','Terraform','SonarQube','Trivy','Maven','Git']],
-  ['Monitoring',['Prometheus','Grafana','Datadog']],
-  ['Code and data',['Linux','Shell scripting','Python','Java','JavaScript','TypeScript','React','Next.js','Node.js','PostgreSQL','MySQL','MariaDB','MongoDB']]
+  ['Cloud',['AWS','EC2','EKS','EBS','S3','IAM','VPC','NAT Gateway','ALB','CloudFront','Route 53','ACM','ECR','ECS','Azure','GCP']],
+  ['Containers and Kubernetes',['Docker','Docker Compose','Docker Hub','Kubernetes','kubectl','eksctl','Helm','Ingress','StatefulSets','HPA','ConfigMaps','Secrets']],
+  ['CI/CD and IaC',['Jenkins','Groovy','SonarQube','Trivy','Webhooks','Terraform','Ansible','Git','GitHub']],
+  ['Monitoring',['Prometheus','Grafana','Blackbox Exporter','Alert rules','Datadog']],
+  ['Code and data',['Linux','Ubuntu','Bash','Python','YAML','JavaScript','TypeScript','React','Node.js','Next.js','PostgreSQL','MySQL','MariaDB','MongoDB']]
 ];
 var PROJECTS=[
-  {name:'Movies_clone DevSecOps pipeline',tag:'Featured · Jenkins · SonarQube · Trivy',big:true,flow:['Git pull','SonarQube','Trivy','Docker build','Deploy','Datadog'],href:'https://github.com/ankit-logs/Project-movie-clone',
-   text:'A Jenkins CI/CD pipeline for a React movie-streaming app on AWS EC2. It pulls code from GitHub, runs SonarQube analysis (quality gate passed with 0 bugs and 0 vulnerabilities), scans files and the Docker image with Trivy, pushes to Docker Hub and deploys the container in about a minute. A Datadog agent feeds CPU and memory dashboards, which showed CPU climbing from about 1.5% to over 85% in a stress test.'},
-  {name:'Student Registration App on AWS',tag:'Docker · Kubernetes · AWS',href:'https://github.com/ankit-logs/student-app-devops',
-   text:'An open-source React, Spring Boot and MariaDB app deployed on EC2 with Docker and Docker Compose, then on a 2-node EKS cluster. The backend autoscales from 2 to 5 pods at 60% CPU, and MariaDB data persists on a 20Gi EBS volume.'},
+  {name:'Student Portal: microservices on AWS EKS',tag:'Featured · EKS · Terraform · Jenkins · Prometheus',big:true,flow:['React on S3 + CloudFront','Route 53','ALB','EKS microservices','Neon PostgreSQL'],href:'https://github.com/ankit-logs/student-portal-setup',
+   text:'Nine Node.js microservices (auth, registration, timetable, library, result, fee, announcement, support and dashboard) on Amazon EKS behind an ALB, with a React frontend on S3 and CloudFront (ACM HTTPS, Route 53) and Neon PostgreSQL. The VPC, NAT gateway, EKS, IAM and OIDC roles, ALB ingress and CloudFront are provisioned with modular Terraform in two stacks with S3 remote state. Four Jenkins pipelines on ECS agents deploy infrastructure and applications in about 2 to 4 minutes each, and Helm-based Prometheus and Grafana add Blackbox probes with WebsiteDown and PodRestarted alerts.'},
+  {name:'Movies_clone DevSecOps pipeline',tag:'Jenkins · SonarQube · Trivy',big:true,flow:['Git pull','SonarQube','Trivy','Docker build','Deploy','Datadog'],href:'https://github.com/ankit-logs/Project-movie-clone',
+   text:'A multi-stage Jenkins pipeline on AWS EC2 that pulls from GitHub, builds a Docker image and deploys a React application as a container. Every build is gated by a SonarQube quality gate and Trivy scans of the project files and the final image, images are pushed to Docker Hub, and Datadog dashboards monitored the host during stress tests.'},
+  {name:'Registration App on EKS',tag:'Docker · EKS · Terraform · Jenkins',href:'https://github.com/ankit-logs/registration_form',
+   text:'An nginx, Node.js and PostgreSQL app containerised with Docker Compose (custom network, health checks, persistent volume), then deployed on EKS created with eksctl, with PostgreSQL as a StatefulSet on an EBS gp3 volume. A parameterised Jenkinsfile tests, pushes to Docker Hub and deploys to EC2 over SSH or to Kubernetes, and Terraform provisions the EC2 server.'},
+  {name:'LUKAS AI Desktop Voice Assistant',tag:'Python · CustomTkinter · AI',href:'https://github.com/ankit-logs/AI',
+   text:'A Python desktop voice assistant with a CustomTkinter interface. It recognizes voice commands, answers with AI models, speaks replies through text-to-speech, searches the web and automates files and applications through a modular backend.'},
   {name:'Lead Distribution System',tag:'Next.js · TypeScript · PostgreSQL',href:'https://github.com/ankit-logs/Lead_Distribution',
    text:'Assigns requests to providers using rules and round-robin rotation, with a real-time dashboard and an idempotent webhook.'},
   {name:'Binance Futures Trading Bot',tag:'Python · REST API',href:'https://github.com/ankit-logs/Binance_trade_bot',
    text:'A Python command-line bot that places Market, Limit and Stop-Market orders on testnet or live, with HMAC-signed requests, retries and rotating logs.'}
 ];
 var JOBS=[
-  {title:'DevOps Engineer',meta:'Hisan Labs Pvt Ltd · Pune, on-site · Full-time · Jun 2026 to present',list:[
-    'Launched Ubuntu EC2 servers running Docker, Jenkins, SonarQube and monitoring agents.',
-    'Deployed a three-tier app with Docker Compose, then on a 2-node EKS cluster with a StatefulSet on EBS and autoscaling from 2 to 5 pods.',
-    'Wrote Terraform for an EKS cluster with IAM roles and S3 remote state, and rebuilt it from code on demand.',
-    'Built a Jenkins CI/CD pipeline with SonarQube and Trivy scans, plus Datadog, Prometheus and Grafana dashboards.',
-    'Automated tasks with shell scripts and Python, and documented each deployment step by step.']},
+  {title:'DevOps Engineer (Intern)',meta:'Hisan Labs Pvt Ltd · Pune, on-site · Full-time · Jun 2026 to Dec 2026',list:[
+    'Deployed a student portal on AWS: a React frontend on S3 and CloudFront (ACM HTTPS, Route 53) and nine Node.js microservices on Amazon EKS behind an ALB, with Neon PostgreSQL.',
+    'Provisioned the VPC, NAT gateway, EKS cluster, IAM and OIDC roles, ALB ingress, Route 53 and CloudFront with modular Terraform in two stacks and S3 remote state.',
+    'Built four Jenkins pipelines on ECS agents for Terraform and application deployments to ECR, EKS, S3 and CloudFront, each finishing in about 2 to 4 minutes.',
+    'Built a Jenkins DevSecOps pipeline with a SonarQube quality gate, Trivy file and image scans and Docker Hub push, so failing builds stop before release.',
+    'Deployed a MariaDB StatefulSet on gp3 EBS volumes with a backend HPA on EKS, and kept credentials in Jenkins credentials and Kubernetes Secrets, never in Git.',
+    'Monitored EKS with kube-prometheus-stack, Blackbox probes, WebsiteDown and PodRestarted alerts and Grafana dashboards, plus Datadog dashboards for EC2 hosts.',
+    'Fixed an admin login that redirected to the student page by routing /api through CloudFront to the load balancer, and fixed service and database connection failures by correcting service names, secrets and the database URL.',
+    'Debugged the backend Terraform pipeline through seven failed runs to a green apply, and diagnosed Jenkins failures at the Trivy, Docker push and SonarQube stages, including Docker socket permissions.']},
   {title:'Web Developer Intern',meta:'InAmigos Foundation · Remote · May 2026 to Jun 2026',text:'Built and shipped web features as part of a full-stack development internship.'},
-  {title:'B.Sc Information Technology',meta:'Smt. Devkiba Mohansinhji Chauhan College of Commerce and Science, Silvassa · 2023 to 2026',text:'Graduated in 2026 with a CGPA of 9.44. Completed AWS Cloud Practitioner Essentials.'}
+  {title:'B.Sc Information Technology',meta:'Smt. Devkiba Mohansinhji Chauhan College of Commerce and Science, Silvassa · 2023 to 2026',text:'Graduated in 2026 with a CGPA of 9.44.'}
 ];
 
 function useTyper(words){
@@ -241,6 +250,14 @@ function toggleTheme(){
   dispatchEvent(new Event('themechange'));
 }
 function Nav(){
+  useEffect(function(){
+    if(!('IntersectionObserver' in window))return;
+    var links=[].slice.call(document.querySelectorAll('.links a[href^="#"]'));
+    var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-45% 0px -50% 0px'});
+    secs.forEach(function(x){io.observe(x);});
+    return function(){io.disconnect();};
+  },[]);
   return html`<nav><div class="wrap">
     <a class="logo" href="#top">Ankit Dubey</a>
     <div class="links">
@@ -254,10 +271,10 @@ function Arch(){
 }
 var SERVICES=[
   ['⚙','CI/CD automation','Jenkins pipelines with automated build, scan and deploy stages.'],
-  ['☁','Cloud infrastructure','AWS EC2, EKS, EBS, S3, IAM and VPC, with Terraform for infrastructure as code.'],
+  ['☁','Cloud infrastructure','AWS EC2, EKS, EBS, S3, IAM and VPC, with modular Terraform and S3 remote state.'],
   ['▣','Containers and Kubernetes','Docker, Docker Compose and EKS workloads, including StatefulSets and HPA autoscaling.'],
   ['⛨','DevSecOps','SonarQube quality gates and Trivy file-system and image scanning inside the pipeline.'],
-  ['◎','Monitoring and observability','Datadog, Prometheus and Grafana dashboards, log collection and load testing.'],
+  ['◎','Monitoring and observability','kube-prometheus-stack, Blackbox probes, alert rules, and Grafana and Datadog dashboards.'],
   ['>_','Linux and automation','Ubuntu administration, shell scripting and Python tooling.']
 ];
 var CREDS=[
@@ -279,14 +296,14 @@ function Progress(){
   return html`<div class="progress" ref=${ref} aria-hidden="true"></div>`;
 }
 function Stats(){
-  var d=[['9.44','CGPA in B.Sc IT'],['2 nodes','EKS cluster deployed'],['0 bugs','SonarQube quality gate'],['~1 min','full CI/CD run']];
+  var d=[['9','microservices on EKS'],['4','Jenkins pipelines'],['2 to 4 min','per pipeline run'],['2 stacks','Terraform with S3 remote state']];
   return html`<div class="wrap"><${Reveal}><div class="stats">${d.map(function(x){return html`<div class="card stat" key=${x[0]}><b class="grad">${x[0]}</b><span>${x[1]}</span></div>`;})}</div><//></div>`;
 }
 function Hero(){
   var role=useTyper(ROLES);
   var stages=['Code','Build','Test','Deploy','Monitor'];
   return html`<header class="hero" id="top"><div class="wrap hero-grid"><div>
-    <div class="status"><i></i>Open to DevOps and cloud roles</div>
+    <div class="status"><i></i>Available immediately · DevOps and cloud roles</div>
     <h1>Hi, I’m <span class="grad">Ankit Dubey</span></h1>
     <div class="role" aria-live="off">${role}<span class="caret"></span></div>
     <p class="lede">DevOps and Cloud Engineer focused on automated CI/CD, containerized deployments and reliable AWS infrastructure. Based in Pune.</p>
@@ -295,6 +312,7 @@ function Hero(){
       <a class="btn" href=${RESUME} target="_blank" rel="noopener">View resume</a>
       <a class="btn" href="#projects">See my projects</a>
     </div>
+    <div class="social"><a href="https://github.com/ankit-logs" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/ankit-profile" target="_blank" rel="noopener">LinkedIn ↗</a><a href="mailto:dubeyankit.it@gmail.com">Email ↗</a></div>
     <div class="pipeline" aria-label="My delivery pipeline">
       ${stages.map(function(s,i){return html`<${React.Fragment} key=${s}>${i?html`<span class="arrow">›</span>`:null}<span class="stage">${s}</span><//>`;})}
     </div></div><${Arch}/></div></header>`;
@@ -304,15 +322,15 @@ function About(){
     <h2>About me</h2>
     <div class="about">
       <div>
-        <p>DevOps and Cloud Engineer with hands-on experience in AWS, Docker, Kubernetes, Terraform and Jenkins CI/CD. Works with containerized deployments on EC2 and Amazon EKS, infrastructure as code, and automated build, security-scan and release workflows using SonarQube and Trivy.</p>
-        <p>Skilled in monitoring and observability with Datadog, Prometheus and Grafana, and in Linux administration, shell scripting and Python. Full-stack knowledge of React, Next.js and Node.js adds a clear understanding of the applications being deployed.</p>
-        <p>B.Sc IT graduate (2026, CGPA 9.44), currently working as a DevOps Engineer at Hisan Labs, Pune. Open to DevOps, Cloud and CI/CD Engineer roles.</p>
+        <p>Cloud and DevOps Engineer with six months of full-time internship experience in AWS, Docker, Kubernetes (EKS), Terraform and Jenkins. Works with microservices on EKS, modular infrastructure as code, Jenkins CI/CD pipelines and DevSecOps checks using SonarQube and Trivy.</p>
+        <p>Skilled in monitoring with Prometheus, Grafana, Blackbox probes and Datadog, and in tracing a failure from the pipeline to the cluster to the application and fixing it for good. Comfortable with Linux, Bash and Python, plus React and Node.js for understanding the applications being deployed.</p>
+        <p>B.Sc IT graduate (2026, CGPA 9.44) who completed a DevOps internship at Hisan Labs, Pune. Available immediately for DevOps and Cloud Engineer roles in Pune, and open to relocation.</p>
       </div>
       <${Tilt} cls="facts"><dl>
         <div><dt>Based in</dt><dd>Pune, Maharashtra, India</dd></div>
-        <div><dt>Now</dt><dd>DevOps Engineer at Hisan Labs</dd></div>
+        <div><dt>Experience</dt><dd>DevOps Engineer (Intern), Hisan Labs, 6 months</dd></div>
         <div><dt>Education</dt><dd>B.Sc IT, 2026 · CGPA 9.44</dd></div>
-        <div><dt>Work style</dt><dd>On-site, hybrid or remote. Can join within 15 days.</dd></div>
+        <div><dt>Work style</dt><dd>On-site, hybrid or remote. Available immediately. Open to relocation.</dd></div>
       </dl><//>
     </div><//></div></section>`;
 }
